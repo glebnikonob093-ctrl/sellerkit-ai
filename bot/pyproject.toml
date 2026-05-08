@@ -1,0 +1,21 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["data", "build", "dist", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "PT"]
+ignore = [
+    "E501",   # длина строки — иногда нужны длинные русские строки в промптах
+    "B008",   # FastAPI Depends в default параметра — это идиома, не баг
+    "PT004",  # имена fixture без префикса allowed
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["F811", "PT011"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-q"
